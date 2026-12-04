@@ -536,6 +536,7 @@ footer{position:relative;z-index:2;border-top:1px solid var(--line);margin-top:4
   .hero-slide img{transform:none!important}
 }
 </style>
+  <script src="/pixel.js" data-aviso="proprio" defer></script>
 </head>
 <body>
 
@@ -600,7 +601,7 @@ footer{position:relative;z-index:2;border-top:1px solid var(--line);margin-top:4
 </a>
 
 <div class="lgpd" id="lgpd" role="dialog" aria-label="Aviso de privacidade">
-  <p>Usamos cookies e serviços de terceiros (YouTube, Instagram e fontes) para o site funcionar e melhorar sua experiência. Veja a <a href="/privacidade">Política de Privacidade</a>.</p>
+  <p>Usamos cookies e serviços de terceiros (YouTube, Instagram, fontes e o pixel da Meta, que mede nossos anúncios) para o site funcionar e melhorar sua experiência. O pixel só é ativado se você aceitar. Veja a <a href="/privacidade">Política de Privacidade</a>.</p>
   <div class="lgpd-btns">
     <button class="btn btn-orange" data-lgpd="ok">Aceitar</button>
     <button class="btn btn-glass" data-lgpd="min">Só o essencial</button>
@@ -798,7 +799,6 @@ const VIDEOS = [
 ];
 
 const HERO = [
-  { kind:'product', pid:'janela',       tag:'Novo curso',      hot:true  },
   { kind:'product', pid:'oquefica',     tag:'Curso autoral',   hot:true  },
   { kind:'product', pid:'iniciantes',   tag:'Curso online',    hot:true,  light:true },
   { kind:'product', pid:'masterclass',  tag:'Original',        hot:true  },
@@ -1340,6 +1340,7 @@ addEventListener('hashchange',route);
   document.addEventListener('click',e=>{
     const b=e.target.closest('[data-lgpd]'); if(!b) return;
     try{ localStorage.setItem('cv-privacidade', b.dataset.lgpd) }catch(e){}
+    if(window.CVPixel) CVPixel.consentir(b.dataset.lgpd);
     box.classList.remove('on');
   });
 })();

@@ -41,13 +41,14 @@ hr{border:0;border-top:1px solid var(--line);margin:52px 0 26px}
   background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.16);color:#fff;font-size:14.5px;margin-top:10px}
 .back:hover{background:rgba(255,255,255,.18);text-decoration:none}
 </style>
+  <script src="/pixel.js" defer></script>
 </head>
 <body>
 <main>
   <a class="top" href="/"><b>CARREIRA</b><span>visual</span></a>
 
   <h1>Política de Privacidade</h1>
-  <p class="date">Última atualização: agosto de 2026</p>
+  <p class="date">Última atualização: dezembro de 2026</p>
 
   <p style="margin-top:26px">Esta política explica como a Carreira Visual trata os dados de quem visita <strong>carreiravisual.com.br</strong>, em conformidade com a Lei Geral de Proteção de Dados (Lei nº 13.709/2018).</p>
 
@@ -55,30 +56,35 @@ hr{border:0;border-top:1px solid var(--line);margin:52px 0 26px}
   <p>O site é operado por <strong>Marcos Prado</strong>, fotógrafo e filmmaker, com sede no Rio de Janeiro, Brasil. Para qualquer assunto relacionado a privacidade e dados pessoais, o contato é <a href="mailto:marcosprado011@hotmail.com">marcosprado011@hotmail.com</a>.</p>
 
   <h2>Quais dados coletamos</h2>
-  <p>Este site é uma vitrine de conteúdos. <strong>Não temos formulário de cadastro, não pedimos seu nome, e-mail ou telefone, e não processamos pagamentos.</strong></p>
+  <p>Este site é uma vitrine de conteúdos. <strong>Não temos formulário de cadastro, não pedimos seu nome, e-mail ou telefone, e não processamos pagamentos</strong> — as compras acontecem nas plataformas de pagamento (Hotmart e Kirvano), que têm políticas próprias.</p>
   <p>O que existe é o seguinte:</p>
   <ul>
     <li><strong>Dados técnicos de navegação</strong> — endereço IP, tipo de navegador, aparelho e páginas visitadas, registrados automaticamente pelo servidor por motivo de segurança e funcionamento.</li>
     <li><strong>Preferência de privacidade</strong> — a sua escolha no aviso de cookies fica gravada no seu próprio navegador, para não perguntarmos de novo. Essa informação não sai do seu aparelho.</li>
+    <li><strong>Dados de navegação para anúncios</strong> — somente se você aceitar os cookies: páginas visitadas e cliques em botões de compra ou de WhatsApp, enviados à Meta pelo pixel descrito abaixo.</li>
   </ul>
 
   <h2>Cookies e serviços de terceiros</h2>
-  <p>Não usamos cookies próprios de publicidade nem de rastreamento. Alguns serviços externos, porém, podem gravar cookies quando você interage com eles:</p>
+  <p>Alguns serviços externos podem gravar cookies no seu navegador:</p>
   <ul>
+    <li><strong>Pixel da Meta (Facebook e Instagram)</strong> — mede os resultados dos nossos anúncios e permite mostrar conteúdos para quem já visitou o site. <strong>Só é carregado se você clicar em Aceitar</strong> no aviso de cookies. Se escolher Só o essencial, o site funciona normalmente, sem ele. O tratamento feito pela Meta segue a <a href="https://www.facebook.com/privacy/policy/" target="_blank" rel="noopener">política de privacidade da Meta</a>.</li>
     <li><strong>YouTube</strong> — os vídeos só carregam quando você aperta o play. Antes disso, nada do YouTube é acionado.</li>
     <li><strong>Fontshare e Google Fonts</strong> — fornecem as fontes usadas no site.</li>
     <li><strong>Vercel</strong> — hospeda o site e registra dados de acesso para segurança e estabilidade.</li>
     <li><strong>Instagram e WhatsApp</strong> — apenas se você clicar nos links, e a partir daí valem as políticas de privacidade dessas plataformas.</li>
   </ul>
-  <p>Você pode bloquear ou apagar cookies nas configurações do seu navegador. Isso não impede o uso do site.</p>
+  <p>Você pode mudar sua escolha quando quiser, aqui mesmo:</p>
+  <p><button type="button" class="back" id="reverCookies" style="cursor:pointer;font:inherit;margin-top:0">Rever minha escolha de cookies</button></p>
+  <p>Você também pode bloquear ou apagar cookies nas configurações do seu navegador. Isso não impede o uso do site.</p>
 
   <h2>Para que usamos os dados</h2>
   <ul>
     <li>Manter o site no ar, estável e seguro.</li>
     <li>Entender de forma agregada quais conteúdos despertam mais interesse.</li>
+    <li>Medir os resultados dos nossos anúncios na Meta e mostrar conteúdos para quem já visitou o site — apenas com o seu consentimento.</li>
     <li>Responder você, caso entre em contato por e-mail, Instagram ou WhatsApp.</li>
   </ul>
-  <p>Não vendemos, alugamos nem compartilhamos dados com terceiros para fins comerciais.</p>
+  <p>Não vendemos nem alugamos dados. O único compartilhamento com fins de publicidade é o do pixel da Meta, descrito acima, e só acontece se você aceitar.</p>
 
   <h2>Por quanto tempo guardamos</h2>
   <p>Registros técnicos de acesso são mantidos pelo período necessário para segurança e cumprimento legal. Mensagens trocadas por e-mail ou WhatsApp ficam guardadas enquanto durar o relacionamento e pelo prazo exigido por lei.</p>
@@ -95,5 +101,10 @@ hr{border:0;border-top:1px solid var(--line);margin:52px 0 26px}
   <hr>
   <a class="back" href="/">← Voltar para a plataforma</a>
 </main>
+<script>
+  document.getElementById('reverCookies').addEventListener('click', function(){
+    if (window.CVPixel) CVPixel.reabrir();
+  });
+</script>
 </body>
 </html>

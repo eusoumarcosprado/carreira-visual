@@ -193,6 +193,17 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
 }
 .vsl:hover .vsl-play i{transform:scale(1.09)}
 .vsl-play svg{width:38%;height:38%;fill:#fff;margin-left:8%}
+/* convite para clicar: o vídeo não toca sozinho, então o botão precisa chamar */
+.vsl-play{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(12px,1.8vw,20px)}
+.vsl-play i{position:relative}
+.vsl-play i::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--red);
+  animation:vslPulso 2.2s cubic-bezier(.16,1,.3,1) infinite}
+@keyframes vslPulso{0%{transform:scale(1);opacity:.9}100%{transform:scale(1.7);opacity:0}}
+.vsl-cta{font-size:clamp(11px,1vw,13px);letter-spacing:.16em;text-transform:uppercase;font-weight:500;line-height:1;
+  color:#fff;background:rgba(10,10,10,.66);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+  padding:.75em 1.2em;border:1px solid rgba(255,255,255,.18);white-space:nowrap}
+.vsl-cta b{color:var(--red);font-weight:600}
+.vsl.vazio .vsl-cta,.vsl.vazio .vsl-play i::after{display:none}
 .vsl.playing{cursor:default}
 .vsl.playing .vsl-play,.vsl.playing .vsl-ph{display:none}
 .vsl:focus-visible{outline:2px solid var(--red);outline-offset:3px}
@@ -392,6 +403,7 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
   .rl > i{transform:none!important}
 }
 </style>
+  <script src="/pixel.js" defer></script>
 </head>
 <body>
 
@@ -481,7 +493,7 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
 
       <div class="vsl" id="vslFrame" role="button" tabindex="0" aria-label="Assistir ao vídeo da mentoria">
         <div class="vsl-ph"><span>Vídeo da mentoria</span></div>
-        <div class="vsl-play"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></i></div>
+        <div class="vsl-play"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></i><span class="vsl-cta" id="vslCta"><b>Clique</b> para assistir</span></div>
       </div>
 
       <div style="display:flex;flex-wrap:wrap;gap:16px 24px;align-items:center;margin-top:clamp(26px,4vw,44px)">
@@ -822,7 +834,7 @@ const CONFIG = {
      Se quiser que ela suma nesse caso, troque
      esconderSeVazio para true.                     */
   vsl: {
-    youtubeId      : 'qPDkBVzwKfA',     // só o código do vídeo, ex.: 'F5TyemRbqDs'
+    youtubeId      : 'Qx_mXTizLrQ',     // só o código do vídeo, ex.: 'F5TyemRbqDs'
     arquivo        : '',     // ou um arquivo, ex.: '/mentoria-direcao/media/vsl.mp4'
     capa           : '',     // opcional. Vazio + YouTube = usa a capa do próprio YouTube
     duracao        : '',     // opcional, aparece no canto. Ex.: '6 min'
@@ -861,6 +873,8 @@ document.querySelectorAll('[data-cta]').forEach(el=>{
 
   sec.hidden = false;
   if(lab && (V.duracao||'').trim()) lab.textContent = V.duracao.trim();
+  const cta = document.getElementById('vslCta');
+  if(cta && matchMedia('(hover: none)').matches) cta.innerHTML = '<b>Toque</b> para assistir';
 
   /* capa: tenta a de maior resolução e cai para a padrão se o vídeo não tiver.
      Ao entrar, esconde o degradê reservado — senão ele fica por cima e some com a capa. */

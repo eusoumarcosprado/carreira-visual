@@ -20,6 +20,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&display=swap">
+<script src="/pixel.js" data-aviso="proprio" defer></script>
 </head><body>
 
 <style>
@@ -598,7 +599,7 @@ footer{border-top:1px solid var(--linha); background:var(--papel-2); margin-top:
 
 <div class="cookies" id="cookies" hidden>
   <div class="wrap cookies-in">
-    <p>Este site guarda no seu navegador apenas o que você coloca no carrinho e a sua escolha aqui. Não usamos rastreamento de terceiros nesta versão. <a href="#/politica/cookies">Ver política de cookies</a>.</p>
+    <p>Este site guarda no seu navegador o que você coloca no carrinho e a sua escolha aqui. Se você concordar, também usamos o pixel da Meta para medir nossos anúncios. <a href="#/politica/cookies">Ver política de cookies</a>.</p>
     <div class="cookies-acoes">
       <button type="button" class="forte" data-cookie="tudo">Concordo</button>
       <button type="button" data-cookie="essencial">Somente o essencial</button>
@@ -1059,7 +1060,7 @@ const POLITICAS = {
       '<ul><li>Provedor de pagamento, para processar a cobrança.</li>' +
       '<li>Correios ou transportadora, para entregar.</li>' +
       '<li>Ferramenta de planilha usada para organizar a produção e o envio.</li></ul>' +
-      '<p>Não vendemos, não alugamos e não cedemos dados para publicidade de terceiros.</p>' +
+      '<p>Não vendemos, não alugamos e não cedemos seus dados. A única exceção é o pixel da Meta, que recebe dados de navegação para medir anúncios — e só com o seu consentimento.</p>' +
       '<h2>Por quanto tempo</h2>' +
       '<p>Mantemos os dados do pedido pelo prazo exigido pela legislação fiscal. Depois disso, apagamos ou anonimizamos.</p>' +
       '<h2>Seus direitos</h2>' +
@@ -1070,17 +1071,18 @@ const POLITICAS = {
 
   cookies: {
     titulo: "Cookies e armazenamento local",
-    resumo: "Sem rastreamento de terceiros. Guardamos no seu navegador apenas o que faz o carrinho funcionar.",
+    resumo: "Guardamos no seu navegador o que faz o carrinho funcionar. O pixel da Meta só é ativado se você concordar.",
     corpo:
       '<h2>O que guardamos</h2>' +
       '<ul><li><b>Carrinho:</b> as obras e configurações que você escolheu, para não perder a seleção ao recarregar a página.</li>' +
       '<li><b>Entrega:</b> o CEP ou a região e o serviço de frete escolhido, para não recalcular do zero.</li>' +
       '<li><b>Sua escolha neste aviso:</b> para não perguntar de novo a cada visita.</li></ul>' +
       '<p>Tudo isso fica no armazenamento local do seu navegador, no seu aparelho. Não vai para servidor nenhum nesta versão.</p>' +
+      '<h2>Pixel da Meta</h2>' +
+      '<p>Usamos o pixel da Meta (Facebook e Instagram) para medir os resultados dos nossos anúncios e mostrar as obras para quem já visitou o ateliê. Ele <b>só é carregado se você clicar em Concordo</b>. Antes disso, nada da Meta é baixado nem enviado.</p>' +
+      '<p>Se você escolher Somente o essencial, o site funciona igual, sem o pixel. Para mudar a escolha, use o botão “Rever minha escolha de cookies” na <a href="/privacidade">Política de Privacidade</a>.</p>' +
       '<h2>O que não usamos</h2>' +
-      '<p>Nesta versão não há Google Analytics, pixel de rede social, cookie de publicidade nem remarketing.</p>' +
-      '<h2>Se isso mudar</h2>' +
-      '<p>Se no futuro entrar alguma ferramenta de medição ou de anúncio, este aviso passa a pedir o seu consentimento antes de qualquer carregamento, com a opção de recusar sem perder o uso do site.</p>' +
+      '<p>Não há Google Analytics, cookie de publicidade de outras redes nem venda de dados.</p>' +
       '<h2>Como apagar</h2>' +
       '<p>Limpe os dados do site nas configurações do seu navegador. O carrinho e a escolha de frete são apagados junto.</p>'
   }
@@ -2091,10 +2093,14 @@ function fecharZap(){
 
 function montarCookies(){
   const banner = $("#cookies");
-  if (!le("ap.cookies", null)) banner.hidden = false;
+  /* a escolha vale para o carreiravisual.com.br inteiro: quem já decidiu na plataforma não é perguntado de novo */
+  let jaDecidiu = null;
+  try { jaDecidiu = localStorage.getItem("cv-privacidade"); } catch (e) {}
+  if (!le("ap.cookies", null) && !jaDecidiu) banner.hidden = false;
   banner.addEventListener("click", (e) => {
     const b = e.target.closest("button[data-cookie]"); if (!b) return;
     guarda("ap.cookies", { escolha: b.dataset.cookie, em: new Date().toISOString() });
+    if (window.CVPixel) CVPixel.consentir(b.dataset.cookie === "tudo" ? "ok" : "min");
     banner.hidden = true;
   });
 }
