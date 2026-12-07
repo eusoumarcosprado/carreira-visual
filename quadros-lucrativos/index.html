@@ -167,9 +167,10 @@ h1,h2,h3{margin:0;font-weight:inherit}
 
 @media(min-width:900px){
   .scroll-hint{display:flex;left:73%}
-  .hero-copy h1{font-size:min(9.4vw,15.5vh,150px)}
+  .hero-copy h1{font-size:min(9.4vw,13.5vh,150px);margin:14px 0 18px}
   .caps{top:0}
-  .hero-copy{top:50%;transform:translateY(-50%);padding-top:0;right:auto;width:min(56vw,720px)}
+  .hero-copy{top:0;bottom:0;display:flex;flex-direction:column;justify-content:center;padding-top:84px;padding-bottom:40px;right:auto;width:min(56vw,720px)}
+  .cap[data-cap="3"]{top:auto;bottom:84px;transform:none}
   .hero-copy .lbl{font-size:13px}
   .cap{left:auto;right:var(--gut);bottom:auto;top:50%;transform:translateY(-50%);width:min(30vw,380px)}
   .rail{left:auto;right:var(--gut);width:min(30vw,380px);bottom:40px}
@@ -782,7 +783,7 @@ const CONFIG = {
     /* texto de abertura */
     const hp=seg(p,0,.07);
     heroCopy.style.opacity=1-hp;
-    heroCopy.style.transform=(W>=900?"translateY(-50%) ":"")+`translateY(${-60*hp}px)`;
+    heroCopy.style.transform=`translateY(${-60*hp}px)`;
     heroCopy.style.visibility=hp>=1?"hidden":"visible";
     hint.style.opacity=1-seg(p,0,.05);
 
