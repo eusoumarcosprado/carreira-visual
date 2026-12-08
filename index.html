@@ -659,6 +659,7 @@ const CONFIG = {
     presets:     '/presets-fuji',
     iniciantes:  '/fotografia-para-iniciantes',
     janela:      '/janela-de-oportunidade',
+    afiado:      '/afiado',
     atelie:      '/atelie-prado'
   },
 
@@ -670,6 +671,17 @@ const CONFIG = {
    CONTEÚDO — adicionar um curso novo = adicionar um objeto aqui.
    ================================================================== */
 const PRODUCTS = [
+  {
+    id:'afiado', title:'AFIADO', sub:'Produtividade com IA, do seu jeito',
+    cat:'IA • Produtividade', level:'Todos os níveis', format:'Curso online + app de edição',
+    tags:['ia','inteligência artificial','claude','produtividade','edição','legenda','automação','higgsfield','app','organização','tutorial'],
+    cover:'images/afiado.webp', wide:'images/afiado_h.webp', url:CONFIG.links.afiado, badge:'Novo',
+    hero:'images/afiado_hero.webp', heroMobile:'images/afiado_hero_m.webp',
+    tagline:'Pare de colecionar app de IA. Treine a IA no seu estilo.',
+    desc:'O método que eu uso para ser uma produtora de um homem só: organizar, pedir, integrar, treinar a IA no meu estilo e deixar ela entregar. Dez módulos e 50 aulas curtas, com o app de edição que eu uso todo dia. Para quem é do audiovisual e para quem não é.',
+    points:['Escolher uma assinatura certa em vez de dez apps','Pedir por áudio e corrigir de um jeito que ensina a IA','Fazer a IA aprender tutoriais complexos e executar no seu vídeo','App de edição incluso, e como construir o seu'],
+    rows:['destaque']
+  },
   {
     id:'oquefica', title:'O Que Fica', sub:'Fotografia da Vida',
     cat:'Fotografia autoral', level:'Todos os níveis', format:'Curso online',
@@ -799,6 +811,7 @@ const VIDEOS = [
 ];
 
 const HERO = [
+  { kind:'product', pid:'afiado',       tag:'Curso online · Novo', hot:true  },
   { kind:'product', pid:'oquefica',     tag:'Curso autoral',   hot:true  },
   { kind:'product', pid:'iniciantes',   tag:'Curso online',    hot:true,  light:true },
   { kind:'product', pid:'masterclass',  tag:'Original',        hot:true  },
@@ -813,9 +826,9 @@ const HERO = [
 
 const ROWS = [
   { title:'Mais vendidos',        kind:'wide', more:'#/cursos',
-    ids:['iniciantes','direcao','oquefica','fuji','quadros'] },
+    ids:['afiado','iniciantes','direcao','oquefica','fuji','quadros'] },
   { title:'Todos os treinamentos', more:'#/explorar',
-    ids:['janela','iniciantes','masterclass','lap','correycria','fuji','quadros','oquefica','direcao'] },
+    ids:['afiado','janela','iniciantes','masterclass','lap','correycria','fuji','quadros','oquefica','direcao'] },
   { title:'Ferramentas & Presets', more:'#/explorar',
     ids:['vintagefilm','presets'] }
 ];
@@ -826,8 +839,8 @@ const FILTERS = [
 ];
 const FILTER_MAP = {
   fotografia:['iniciantes','oquefica','lap','correycria','fuji','presets'],
-  filmmaking:['masterclass','correycria','vintagefilm','lap'],
-  carreira:['janela','quadros','correycria','direcao'],
+  filmmaking:['afiado','masterclass','correycria','vintagefilm','lap'],
+  carreira:['afiado','janela','quadros','correycria','direcao'],
   esporte:['correycria','masterclass'],
   equipamento:['iniciantes','fuji','presets','vintagefilm'],
   fineart:['quadros','oquefica'],
