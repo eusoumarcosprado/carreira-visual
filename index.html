@@ -33,6 +33,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600,700&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,100..900&display=swap" rel="stylesheet">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"EducationalOrganization","name":"Carreira Visual","url":"https://carreiravisual.com.br","founder":{"@type":"Person","name":"Marcos Prado","jobTitle":"Fotógrafo e Filmmaker","sameAs":["https://instagram.com/eusoumarcosprado"]},"description":"Plataforma de cursos, mentorias e conteúdos de fotografia, filmmaking e carreira audiovisual."}
 </script>
@@ -191,6 +192,9 @@ main{position:relative;z-index:2}
 .hero-title{font-size:clamp(38px,7.4vw,88px);font-weight:600;letter-spacing:-.04em;line-height:.95;
   text-wrap:balance;text-shadow:0 10px 60px rgba(0,0,0,.55)}
 .hero-title.brand{letter-spacing:-.02em}
+.hero-title.afiado{font-family:'Anybody',var(--sans,sans-serif);font-variation-settings:"wdth" 60,"wght" 860;font-weight:860;text-transform:uppercase;color:#DCFF2E;font-size:clamp(92px,13vw,200px);line-height:.82;letter-spacing:-.005em}
+.hero-title.afiado small{display:block;margin-top:.22em;font-size:.26em;line-height:1.02;color:#EDE9E1;font-variation-settings:"wdth" 70,"wght" 780;font-weight:780;letter-spacing:0}
+.hero-title.afiado small em{font-style:normal;color:#DCFF2E}
 .hero-sub{margin-top:20px;font-size:clamp(15px,1.6vw,19px);color:rgba(255,255,255,.86);max-width:46ch;line-height:1.45;
   text-shadow:0 2px 22px rgba(0,0,0,.85)}
 .hero-meta{margin-top:16px;display:flex;flex-wrap:wrap;gap:8px 18px;font-family:var(--mono);font-size:11px;
@@ -230,6 +234,7 @@ main{position:relative;z-index:2}
   .hero-slide img{object-position:center center}
   .hero-sub,.hero-meta{display:none}
   .hero-title{font-size:clamp(30px,7.6vw,44px)}
+  .hero-title.afiado{font-size:clamp(84px,25vw,120px)}
   .hero-cta{margin-top:22px}
   .hero-cta .btn{height:44px;padding:0 20px;font-size:14px}
 }
@@ -677,6 +682,7 @@ const PRODUCTS = [
     tags:['ia','inteligência artificial','claude','produtividade','edição','legenda','automação','higgsfield','app','organização','tutorial'],
     cover:'images/afiado-v-v2.webp', wide:'images/afiado-h-v4.webp', url:CONFIG.links.afiado, badge:'Novo',
     hero:'images/afiado-hero-v2.webp', heroMobile:'images/afiado-hero-m-v2.webp',
+    heroTitle:'AFIADO<small>Produtividade com IA,<br><em>do seu jeito.</em></small>', heroCls:'afiado',   // título do topo na identidade do curso
     tagline:'Pare de colecionar app de IA. Treine a IA no seu estilo.',
     desc:'O método que eu uso para ser uma produtora de um homem só: organizar, pedir, integrar, treinar a IA no meu estilo e deixar ela entregar. Dez módulos e 50 aulas curtas, com o app de edição que eu uso todo dia. Para quem é do audiovisual e para quem não é.',
     points:['Escolher uma assinatura certa em vez de dez apps','Pedir por áudio e corrigir de um jeito que ensina a IA','Fazer a IA aprender tutoriais complexos e executar no seu vídeo','App de edição incluso, e como construir o seu'],
@@ -934,7 +940,7 @@ function rowBlock(r){
 /* ---------- HERO ---------- */
 function heroSlideData(h){
   if(h.kind==='product'){ const p=P(h.pid); return {
-    img: p.hero||p.wide||p.cover, mobile:p.heroMobile, tag:h.tag, hot:h.hot, title:esc(p.title), sub:p.tagline,
+    img: p.hero||p.wide||p.cover, mobile:p.heroMobile, tag:h.tag, hot:h.hot, title:p.heroTitle||esc(p.title), alt:p.title, cls:p.heroCls||'', sub:p.tagline,
     meta:[p.cat,p.level], poster:p.cover, posterCap:'Capa oficial', light:h.light,
     ctas:[{label:'Conhecer treinamento',href:p.url,cls:'btn-orange',icon:'play',ext:/^https?:/.test(p.url)},
           {label:'Mais informações',href:'#',cls:'btn-glass',icon:'info',open:p.id}] };
@@ -954,7 +960,7 @@ function heroHTML(){
       ${slides.map((s,i)=>`<div class="hero-slide${i===0?' on':''}" data-i="${i}">
         <picture>
           ${(s.mobile||s.poster)?`<source media="(max-width:900px)" srcset="${s.mobile||s.poster}">`:''}
-          <img src="${s.img}" alt="Capa de ${esc(s.title.replace(/<br>/g,' '))}" ${i===0?'fetchpriority="high"':'loading="lazy"'} decoding="async">
+          <img src="${s.img}" alt="Capa de ${esc(s.alt||s.title.replace(/<br>/g,' '))}" ${i===0?'fetchpriority="high"':'loading="lazy"'} decoding="async">
         </picture>
       </div>`).join('')}
     </div>
@@ -981,14 +987,14 @@ function paintHero(i){
   const copy = $('#heroCopy'); if(!copy) return;
   copy.innerHTML = `
     <div class="hero-kicker"><span class="tag${s.hot?' hot':''}">${esc(s.tag)}</span></div>
-    <h1 class="hero-title${s.brand?' brand':''}">${s.title}</h1>
+    <h1 class="hero-title${s.brand?' brand':''}${s.cls?' '+s.cls:''}">${s.title}</h1>
     <p class="hero-sub">${esc(s.sub)}</p>
     <div class="hero-meta">${s.meta.map(m=>`<span>${esc(m)}</span>`).join('')}</div>
     <div class="hero-cta">${s.ctas.map(c=>`<a class="btn ${c.cls}" href="${c.href}"${c.open?` data-open="${c.open}"`:''}${c.video?` data-video="${c.video}"`:''}${c.ext?' target="_blank" rel="noopener"':''}>${ICONS[c.icon]||''}${esc(c.label)}</a>`).join('')}</div>`;
   copy.style.animation='none'; void copy.offsetWidth; copy.style.animation='pop .8s var(--ease)';
   const poster = $('#heroPoster');
   if(s.poster){ poster.hidden=false; poster.querySelector('img').src=s.poster;
-    poster.querySelector('img').alt='Capa de '+s.title.replace(/<[^>]+>/g,'');
+    poster.querySelector('img').alt='Capa de '+(s.alt||s.title.replace(/<[^>]+>/g,''));
     poster.querySelector('figcaption').textContent=s.posterCap||''; }
   else poster.hidden=true;
   $$('.hero-slide').forEach(el=>el.classList.toggle('on', +el.dataset.i===i));
