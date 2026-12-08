@@ -660,8 +660,6 @@ const CONFIG = {
     quadros:     '/quadros-lucrativos',
     masterclass: '/masterclass-documentario-esportivo',
     direcao:     '/mentoria-direcao',
-    vintagefilm: '/vintagefilm',
-    presets:     '/presets-fuji',
     iniciantes:  '/fotografia-para-iniciantes',
     janela:      '/janela-de-oportunidade',
     afiado:      '/afiado',
@@ -778,26 +776,6 @@ const PRODUCTS = [
     desc:'Eu abro os bastidores de trabalhos que consegui fechar e mostro o que observei, como construí cada proposta e quais decisões você pode levar para o seu negócio. Três histórias reais, seis módulos e o método JANELA.',
     points:['Reconhecer oportunidades em conversas e reuniões','Transformar o interesse do cliente em uma proposta relevante','Conversar sobre escopo, preço e investimento','Avaliar parcerias e construir indicações e continuidade'],
     rows:['destaque']
-  },
-  {
-    id:'vintagefilm', title:'VintageFilm', sub:'Pack de LUTs para vídeos',
-    cat:'Ferramentas • Cor', level:'Todos os níveis', format:'Pack digital',
-    tags:['lut','cor','color grading','vídeo','vintage','film look','edição'],
-    cover:'images/vintagefilm.webp', wide:'images/vintagefilm_h.webp', url:CONFIG.links.vintagefilm, badge:'',
-    tagline:'Cores cinematográficas com personalidade vintage.',
-    desc:'LUTs prontas para dar textura e caráter de filme aos seus vídeos, com guia de aplicação para não estourar pele nem quebrar o material.',
-    points:['LUTs para material log e padrão','Guia de aplicação e intensidade','Ajuste de pele e contraste','Consistência entre cenas'],
-    rows:['ferramentas']
-  },
-  {
-    id:'presets', title:'Presets Fuji', sub:'Pack de presets para Lightroom',
-    cat:'Ferramentas • Cor', level:'Todos os níveis', format:'Pack digital',
-    tags:['preset','lightroom','cor','fuji','fujifilm','edição','celular'],
-    cover:'images/presets.webp', wide:'images/presets_h.webp', url:CONFIG.links.presets, badge:'',
-    tagline:'Cores da Fujifilm em qualquer câmera — e também no celular.',
-    desc:'Presets de Lightroom construídos a partir das cores Fujifilm, para desktop e mobile, com instalação passo a passo.',
-    points:['Presets para desktop e celular','Base de cor Fujifilm','Instalação passo a passo','Ajuste fino por tipo de luz'],
-    rows:['ferramentas']
   }
 ];
 
@@ -825,18 +803,14 @@ const HERO = [
   { kind:'product', pid:'lap',          tag:'Curso',           hot:false },
   { kind:'product', pid:'fuji',         tag:'Curso online',    hot:false },
   { kind:'product', pid:'quadros',      tag:'Curso',           hot:false, light:true },
-  { kind:'product', pid:'direcao',      tag:'Mentoria 1:1',    hot:true,  light:true },
-  { kind:'product', pid:'vintagefilm',  tag:'Pack de LUTs',    hot:false },
-  { kind:'product', pid:'presets',      tag:'Pack de presets', hot:false }
+  { kind:'product', pid:'direcao',      tag:'Mentoria 1:1',    hot:true,  light:true }
 ];
 
 const ROWS = [
   { title:'Mais vendidos',        kind:'wide', more:'#/cursos',
     ids:['afiado','iniciantes','direcao','oquefica','fuji','quadros'] },
   { title:'Todos os treinamentos', more:'#/explorar',
-    ids:['afiado','janela','iniciantes','masterclass','lap','correycria','fuji','quadros','oquefica','direcao'] },
-  { title:'Ferramentas & Presets', more:'#/explorar',
-    ids:['vintagefilm','presets'] }
+    ids:['afiado','janela','iniciantes','masterclass','lap','correycria','fuji','quadros','oquefica','direcao'] }
 ];
 
 const FILTERS = [
@@ -844,11 +818,11 @@ const FILTERS = [
   ['esporte','Esporte'],['equipamento','Equipamentos'],['fineart','Fine Art'],['mentorias','Mentorias'],['gratuitos','Gratuitos']
 ];
 const FILTER_MAP = {
-  fotografia:['iniciantes','oquefica','lap','correycria','fuji','presets'],
-  filmmaking:['afiado','masterclass','correycria','vintagefilm','lap'],
+  fotografia:['iniciantes','oquefica','lap','correycria','fuji'],
+  filmmaking:['afiado','masterclass','correycria','lap'],
   carreira:['afiado','janela','quadros','correycria','direcao'],
   esporte:['correycria','masterclass'],
-  equipamento:['iniciantes','fuji','presets','vintagefilm'],
+  equipamento:['iniciantes','fuji'],
   fineart:['quadros','oquefica'],
   mentorias:['direcao']
 };
