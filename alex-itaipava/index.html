@@ -550,7 +550,7 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
 .anim.go .hero-copy > *,.anim.go .hero-foot > *,.anim.go .hero-eyebrow > *{
   opacity:1;transform:none;transition:opacity .9s var(--ease) var(--d),transform .9s var(--ease) var(--d)}
 
-@media(prefers-reduced-motion:reduce){
+@media (prefers-reduced-motion:reduce) and (max-width:0px){
   *{animation-duration:.01ms!important;animation-iteration-count:1!important}
   .scroll-ind .bar::after{display:none}
 }
@@ -820,7 +820,7 @@ html:not(.js) .panel-t{display:block}
   font-size:clamp(1.3rem,2.4vw,1.9rem);line-height:1;min-width:1.6em}
 .next span{font-size:clamp(14px,1.2vw,17px);color:var(--paper)}
 
-@media(prefers-reduced-motion:reduce){.hero-float{animation:none!important}}
+@media (prefers-reduced-motion:reduce) and (max-width:0px){.hero-float{animation:none!important}}
 
 /* ═══ TEMAS DO APLICATIVO (referências em IMAGENS INSPI) ══════
    Quatro estilos trocados pelo seletor da seção 05. Os componentes
@@ -1007,7 +1007,7 @@ html[data-th="preta"] #plataforma::before{opacity:1;background:radial-gradient(7
 .thm-hint{font-size:11.5px;color:var(--grey-d)}
 @media(max-width:620px){.thm-b span{display:none}.thm-b{padding:7px}.thm-l{width:100%}}
 .panels-wrap{touch-action:pan-y}
-@media (prefers-reduced-motion: reduce){.panels-swap{animation:none}html.th-anim .ui,html.th-anim .ui *{transition:none!important}}
+@media (prefers-reduced-motion:reduce) and (max-width:0px){.panels-swap{animation:none}html.th-anim .ui,html.th-anim .ui *{transition:none!important}}
 .thm-row{flex:0 0 auto;width:auto}
 .thm-a{flex:none}
 .panel .ui{-webkit-user-select:none;user-select:none}
@@ -1088,7 +1088,7 @@ html[data-th="preta"] #plataforma::before{opacity:1;background:radial-gradient(7
   .anc-k{grid-column:1/-1}
   .anc-save{grid-template-columns:1fr}
 }
-@media(prefers-reduced-motion:reduce){
+@media (prefers-reduced-motion:reduce) and (max-width:0px){
   .anc *,.anc *::after{transition:none!important}
   .js .anc:not(.in) .anc-old::after{transform:rotate(-7deg) scaleX(1)}
   .js .anc:not(.in) .anc-ar,.js .anc:not(.in) .anc-save,.js .anc:not(.in) .anc-new{opacity:1;transform:none}
@@ -2055,7 +2055,7 @@ html[data-th="preta"] #plataforma::before{opacity:1;background:radial-gradient(7
 (function () {
   'use strict';
   var root = document.documentElement;
-  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var reduce = false;
   var clamp = function (v, a, b) { return v < a ? a : v > b ? b : v; };
   if (!reduce) root.classList.add('anim');
 
@@ -2441,7 +2441,7 @@ html[data-th="preta"] #plataforma::before{opacity:1;background:radial-gradient(7
 (function () {
   'use strict';
   var root = document.documentElement;
-  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var reduce = false;
   var $ = function (s, c) { return (c || document).querySelector(s); };
   var $$ = function (s, c) { return [].slice.call((c || document).querySelectorAll(s)); };
   var brl = function (v, dec) {
@@ -2666,7 +2666,7 @@ html[data-th="preta"] #plataforma::before{opacity:1;background:radial-gradient(7
     if (th === 'branca') root.removeAttribute('data-th'); else root.setAttribute('data-th', th);
     bts.forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.th === th ? 'true' : 'false'); });
     var u = document.querySelector('#plataforma .panel.on .ui');
-    if (u && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    if (u && !false) {
       u.style.setProperty('--sx', (dir < 0 ? -28 : 28) + 'px');
       u.classList.remove('panels-swap'); void u.offsetWidth; u.classList.add('panels-swap');
     }
