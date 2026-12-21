@@ -2,6 +2,16 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "redirects": [
     {
+      "source": "/alex-itaipava",
+      "destination": "https://central-itaipava.vercel.app",
+      "permanent": false
+    },
+    {
+      "source": "/alex-itaipava/:path*",
+      "destination": "https://central-itaipava.vercel.app",
+      "permanent": false
+    },
+    {
       "source": "/vintagefilm",
       "destination": "/",
       "permanent": false
